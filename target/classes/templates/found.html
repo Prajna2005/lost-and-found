@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Found Items - Hide&Seek</title>
+    <link rel="stylesheet" href="/css/style.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+
+<div th:replace="fragments :: header"></div>
+
+<div class="container">
+    <h2>Found Items</h2>
+    <button onclick="location.href='/found/add'" class="home-buttons">
+        <i class="fas fa-plus-circle"></i> Add Item
+    </button>
+
+    <ul class="found">
+        <li th:each="item : ${items}">
+            <div class="item-card">
+                <strong>Item:</strong> <span th:text="${item.name}"></span><br/>
+                <strong>Brand:</strong> <span th:text="${item.brand}"></span><br/>
+                <strong>Details:</strong> <span th:text="${item.details}"></span><br/>
+                <strong>Founder Name:</strong> <span th:text="${item.founderName}"></span><br/>
+                <strong>Founder Contact:</strong> <span th:text="${item.founderContact}"></span><br/>
+                <form th:action="@{/found/delete/{id}(id=${item.id})}" method="post" style="display:inline;">
+                    <button type="submit"><i class="fas fa-trash-alt"></i> Delete</button>
+                </form>
+            </div>
+        </li>
+    </ul>
+</div>
+
+<div th:replace="fragments :: footer"></div>
+</body>
+</html>

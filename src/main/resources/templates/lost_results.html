@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Matching Found Items</title>
+    <link rel="stylesheet" href="/css/style.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+<div th:replace="fragments :: header"></div>
+
+<div class="container">
+    <h2>Matching Found Items</h2>
+
+    <div th:if="${#lists.isEmpty(results)}">
+        <p>No matching items found.</p>
+    </div>
+
+    <ul th:if="${!#lists.isEmpty(results)}" class="found">
+        <li th:each="item : ${results}">
+            <strong>Item:</strong> <span th:text="${item.name}"></span><br/>
+            <strong>Brand:</strong> <span th:text="${item.brand}"></span><br/>
+            <strong>Details:</strong> <span th:text="${item.details}"></span><br/>
+            <strong>Founder Name:</strong> <span th:text="${item.founderName}"></span><br/>
+            <strong>Founder Contact:</strong> <span th:text="${item.founderContact}"></span><br/>
+        </li>
+    </ul>
+
+    <button onclick="location.href='/lost'"><i class="fas fa-arrow-left"></i> Back</button>
+</div>
+
+<div th:replace="fragments :: footer"></div>
+</body>
+</html>
